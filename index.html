@@ -211,9 +211,9 @@ function render(now) {
     let rx = RH[0]-LH[0], ry = RH[1]-LH[1], rz = RH[2]-LH[2], rl = Math.hypot(rx,ry,rz)||1; rx/=rl; ry/=rl; rz/=rl;
     let fx = -(ry*uz - rz*uy), fy = -(rz*ux - rx*uz), fz = -(rx*uy - ry*ux), fl = Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
     const wx = C[0] + (N[0]-C[0])*0.08, wy = C[1] + (N[1]-C[1])*0.08, wz = C[2] + (N[2]-C[2])*0.08;
-    const k3 = project(wx + fx*0.115, wy + fy*0.115, wz + fz*0.115, w, h);
-    const tL = project(wx + fx*0.125 - rx*0.095 - ux*0.13, wy + fy*0.125 - ry*0.095 - uy*0.13, wz + fz*0.125 - rz*0.095 - uz*0.13, w, h);
-    const tR = project(wx + fx*0.125 + rx*0.095 - ux*0.13, wy + fy*0.125 + ry*0.095 - uy*0.13, wz + fz*0.125 + rz*0.095 - uz*0.13, w, h);
+    const k3 = project(wx + fx*0.145, wy + fy*0.145, wz + fz*0.145, w, h);
+    const tL = project(wx + fx*0.155 - rx*0.095 - ux*0.13, wy + fy*0.155 - ry*0.095 - uy*0.13, wz + fz*0.155 - rz*0.095 - uz*0.13, w, h);
+    const tR = project(wx + fx*0.155 + rx*0.095 - ux*0.13, wy + fy*0.155 + ry*0.095 - uy*0.13, wz + fz*0.155 + rz*0.095 - uz*0.13, w, h);
     q.push({ d: td, isBelt: true, c0, n0 });
     q.push({ d: k3.depth - 0.002, isKnot: true, k3, tL, tR });
   });
