@@ -209,11 +209,11 @@ function render(now) {
     const C = raw3d[off+20], N = raw3d[off+21], LH = raw3d[off+8], RH = raw3d[off+9];
     let ux = N[0]-C[0], uy = N[1]-C[1], uz = N[2]-C[2], ul = Math.hypot(ux,uy,uz)||1; ux/=ul; uy/=ul; uz/=ul;
     let rx = RH[0]-LH[0], ry = RH[1]-LH[1], rz = RH[2]-LH[2], rl = Math.hypot(rx,ry,rz)||1; rx/=rl; ry/=rl; rz/=rl;
-    let fx = ry*uz - rz*uy, fy = rz*ux - rx*uz, fz = rx*uy - ry*ux, fl = Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
+    let fx = -(ry*uz - rz*uy), fy = -(rz*ux - rx*uz), fz = -(rx*uy - ry*ux), fl = Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
     const wx = C[0] + ux*0.04, wy = C[1] + uy*0.04, wz = C[2] + uz*0.04;
-    const k3 = project(wx + fx*0.145, wy + fy*0.145, wz + fz*0.145, w, h);
-    const tL = project(wx + fx*0.165 - rx*0.055 - ux*0.30, wy + fy*0.165 - ry*0.055 - uy*0.30, wz + fz*0.165 - rz*0.055 - uz*0.30, w, h);
-    const tR = project(wx + fx*0.165 + rx*0.055 - ux*0.30, wy + fy*0.165 + ry*0.055 - uy*0.30, wz + fz*0.165 + rz*0.055 - uz*0.30, w, h);
+    const k3 = project(wx + fx*0.115, wy + fy*0.115, wz + fz*0.115, w, h);
+    const tL = project(wx + fx*0.125 - rx*0.032 - ux*0.15, wy + fy*0.125 - ry*0.032 - uy*0.15, wz + fz*0.125 - rz*0.032 - uz*0.15, w, h);
+    const tR = project(wx + fx*0.125 + rx*0.032 - ux*0.15, wy + fy*0.125 + ry*0.032 - uy*0.15, wz + fz*0.125 + rz*0.032 - uz*0.15, w, h);
     q.push({ d: td, isBelt: true, c0, n0 });
     q.push({ d: k3.depth - 0.002, isKnot: true, k3, tL, tR });
   });
@@ -240,11 +240,11 @@ function render(now) {
       const { k3, tL, tR } = item;
       ctx.strokeStyle = "#181b22";
       ctx.lineCap = "round";
-      ctx.lineWidth = Math.max(2, 0.034 * k3.scale);
+      ctx.lineWidth = Math.max(2, 0.024 * k3.scale);
       ctx.beginPath(); ctx.moveTo(k3.sx, k3.sy); ctx.lineTo(tL.sx, tL.sy); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(k3.sx, k3.sy); ctx.lineTo(tR.sx, tR.sy); ctx.stroke();
       ctx.fillStyle = "#111318";
-      ctx.beginPath(); ctx.arc(k3.sx, k3.sy, Math.max(2.5, 0.028 * k3.scale), 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(k3.sx, k3.sy, Math.max(2.5, 0.022 * k3.scale), 0, Math.PI*2); ctx.fill();
       return;
     }
     drawCapsule(item.p1, item.p2, item.r1, item.r2, item.rgb);
