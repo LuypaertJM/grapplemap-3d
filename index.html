@@ -203,6 +203,10 @@ function render(now) {
     });
     const hp = pts[off+22];
     q.push({ d: hp.depth + 0.02, p1: hp, p2: hp, r1: 0.095*hp.scale, r2: 0.095*hp.scale, rgb });
+    const c0 = pts[off+20], n0 = pts[off+21];
+    const b1 = { sx: c0.sx + (n0.sx - c0.sx)*0.22, sy: c0.sy + (n0.sy - c0.sy)*0.22, depth: c0.depth + (n0.depth - c0.depth)*0.22, scale: c0.scale + (n0.scale - c0.scale)*0.22 };
+    const b2 = { sx: c0.sx + (n0.sx - c0.sx)*0.36, sy: c0.sy + (n0.sy - c0.sy)*0.36, depth: c0.depth + (n0.depth - c0.depth)*0.36, scale: c0.scale + (n0.scale - c0.scale)*0.36 };
+    q.push({ d: (b1.depth + b2.depth)*0.5 - 0.004, p1: b1, p2: b2, r1: 0.143*b1.scale, r2: 0.145*b2.scale, rgb: [28, 32, 40] });
   });
   q.sort((a, b) => b.d - a.d);
   q.forEach(item => drawCapsule(item.p1, item.p2, item.r1, item.r2, item.rgb));
