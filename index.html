@@ -85,8 +85,6 @@ function togglePlay() {
   document.getElementById("play-btn").textContent = playing ? "Pause" : "Play";
 }
 function onScrub(v) { playing = false; document.getElementById("play-btn").textContent = "Play"; curFrame = parseFloat(v); }
-# === END PART 2 ===
-# === START PART 3 ===
 const canvas = document.getElementById("c");
 const ctx = canvas.getContext("2d");
 let dragging = false, lx = 0, ly = 0;
