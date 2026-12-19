@@ -186,8 +186,8 @@ function render(now) {
     pts.push(project(x, y, z, w, h));
   }
 
-  const col1 = isSwapped ? [48, 122, 228] :;
-  const col2 = isSwapped ? [232, 238, 245] :;
+  const col1 = isSwapped ? [48, 122, 228] : [232, 238, 245];
+  const col2 = isSwapped ? [232, 238, 245] : [48, 122, 228];
 
   const q = [];
   [[0, col1], [23, col2]].forEach(([off, rgb]) => {
