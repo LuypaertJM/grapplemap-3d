@@ -61,12 +61,18 @@ const CAPSULES = [
 
 const params = new URLSearchParams(window.location.search);
 const entryId = params.get("id") || "seq_0";
-const entry = (window.GRAPPLE_DB && window.GRAPPLE_DB[entryId]) || { t: "Unknown Action", f: [] };
-document.getElementById("title").textContent = entry.t;
-
-const frames = entry.f;
+let entry = { t: "Loading 3D Data...", f: [] };
+let frames = [];
 const scrubber = document.getElementById("scrubber");
-scrubber.max = Math.max(0, frames.length - 1);
+function syncDB() {
+  if (!frames.length && window.GRAPPLE_DB && window.GRAPPLE_DB[entryId]) {
+    entry = window.GRAPPLE_DB[entryId];
+    frames = entry.f;
+    document.getElementById("title").textContent = entry.t;
+    scrubber.max = Math.max(0, frames.length - 1);
+  }
+}
+syncDB();
 
 let yaw = 0.55, pitch = 0.38, zoom = 240, playing = true, curFrame = 0, lastTime = performance.now();
 let isSwapped = false, isMirrored = false;
@@ -146,6 +152,8 @@ function drawCapsule(p1, p2, r1, r2, rgb) {
 }
 
 function render(now) {
+  requestAnimationFrame(render);
+  syncDB();
   const dt = (now - lastTime) / 1000;
   lastTime = now;
   if (playing && frames.length > 1) {
@@ -199,7 +207,6 @@ function render(now) {
   q.sort((a, b) => b.d - a.d);
   q.forEach(item => drawCapsule(item.p1, item.p2, item.r1, item.r2, item.rgb));
 
-  requestAnimationFrame(render);
 }
 requestAnimationFrame(render);
 </script>
