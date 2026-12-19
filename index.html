@@ -203,13 +203,28 @@ function render(now) {
     });
     const hp = pts[off+22];
     q.push({ d: hp.depth + 0.02, p1: hp, p2: hp, r1: 0.095*hp.scale, r2: 0.095*hp.scale, rgb });
-    const c0 = pts[off+20], n0 = pts[off+21];
-    const b1 = { sx: c0.sx + (n0.sx - c0.sx)*0.22, sy: c0.sy + (n0.sy - c0.sy)*0.22, depth: c0.depth + (n0.depth - c0.depth)*0.22, scale: c0.scale + (n0.scale - c0.scale)*0.22 };
-    const b2 = { sx: c0.sx + (n0.sx - c0.sx)*0.36, sy: c0.sy + (n0.sy - c0.sy)*0.36, depth: c0.depth + (n0.depth - c0.depth)*0.36, scale: c0.scale + (n0.scale - c0.scale)*0.36 };
-    q.push({ d: (b1.depth + b2.depth)*0.5 - 0.004, p1: b1, p2: b2, r1: 0.143*b1.scale, r2: 0.145*b2.scale, rgb: [28, 32, 40] });
+    const c0 = pts[off+20], n0 = pts[off+21], lh = pts[off+8], rh = pts[off+9];
+    const td = (c0.depth + n0.depth)*0.5 - 0.001;
+    q.push({ d: td, isBelt: true, c0, n0, lh, rh });
   });
   q.sort((a, b) => b.d - a.d);
-  q.forEach(item => drawCapsule(item.p1, item.p2, item.r1, item.r2, item.rgb));
+  q.forEach(item => {
+    if (!item.isBelt) { drawCapsule(item.p1, item.p2, item.r1, item.r2, item.rgb); return; }
+    const { c0, n0, lh, rh } = item;
+    const bx = c0.sx + (n0.sx - c0.sx)*0.28, by = c0.sy + (n0.sy - c0.sy)*0.28;
+    const bsc = c0.scale + (n0.scale - c0.scale)*0.28;
+    const dx = n0.sx - c0.sx, dy = n0.sy - c0.sy, len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len, px = -uy, py = ux;
+    const halfW = 0.142 * bsc, halfH = 0.024 * bsc;
+    ctx.fillStyle = "#181b22";
+    ctx.beginPath();
+    ctx.moveTo(bx + px*halfW - ux*halfH, by + py*halfW - uy*halfH);
+    ctx.lineTo(bx + px*halfW + ux*halfH, by + py*halfW + uy*halfH);
+    ctx.lineTo(bx - px*halfW + ux*halfH, by - py*halfW + uy*halfH);
+    ctx.lineTo(bx - px*halfW - ux*halfH, by - py*halfW - uy*halfH);
+    ctx.closePath();
+    ctx.fill();
+  });
 
 }
 requestAnimationFrame(render);
