@@ -74,10 +74,10 @@ function syncDB() {
 }
 syncDB();
 
-let yaw = 0.55, pitch = 0.38, zoom = 240, playing = true, curFrame = 0, lastTime = performance.now();
+let yaw = 0.55, pitch = 0.7854, zoom = 240, playing = true, curFrame = 0, lastTime = performance.now();
 let isSwapped = false, isMirrored = false;
 
-function resetCam() { yaw = 0.55; pitch = 0.38; zoom = 240; }
+function resetCam() { yaw = 0.55; pitch = 0.7854; zoom = 240; }
 function toggleSwap() {
   isSwapped = !isSwapped;
   document.getElementById("btn-swap").classList.toggle("active", isSwapped);
@@ -113,8 +113,8 @@ function project(x, y, z, w, h) {
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
   const rx = mx * cy - z * sy;
   const rz = mx * sy + z * cy;
-  const ry = (y - 0.65) * cp - rz * sp;
-  const depth = rz * cp + (y - 0.65) * sp;
+  const ry = (y - 0.85) * cp - rz * sp;
+  const depth = rz * cp + (y - 0.85) * sp;
   const persp = 4.5 / (4.5 + depth * 0.35);
   return { sx: w * 0.5 + rx * zoom * persp, sy: h * 0.55 - ry * zoom * persp, depth, scale: zoom * persp };
 }
