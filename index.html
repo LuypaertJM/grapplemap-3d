@@ -212,8 +212,8 @@ function render(now) {
     let fx = -(ry*uz - rz*uy), fy = -(rz*ux - rx*uz), fz = -(rx*uy - ry*ux), fl = Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
     const wx = C[0] + ux*0.04, wy = C[1] + uy*0.04, wz = C[2] + uz*0.04;
     const k3 = project(wx + fx*0.115, wy + fy*0.115, wz + fz*0.115, w, h);
-    const tL = project(wx + fx*0.125 - rx*0.032 - ux*0.15, wy + fy*0.125 - ry*0.032 - uy*0.15, wz + fz*0.125 - rz*0.032 - uz*0.15, w, h);
-    const tR = project(wx + fx*0.125 + rx*0.032 - ux*0.15, wy + fy*0.125 + ry*0.032 - uy*0.15, wz + fz*0.125 + rz*0.032 - uz*0.15, w, h);
+    const tL = project(wx + fx*0.125 - rx*0.095 - ux*0.13, wy + fy*0.125 - ry*0.095 - uy*0.13, wz + fz*0.125 - rz*0.095 - uz*0.13, w, h);
+    const tR = project(wx + fx*0.125 + rx*0.095 - ux*0.13, wy + fy*0.125 + ry*0.095 - uy*0.13, wz + fz*0.125 + rz*0.095 - uz*0.13, w, h);
     q.push({ d: td, isBelt: true, c0, n0 });
     q.push({ d: k3.depth - 0.002, isKnot: true, k3, tL, tR });
   });
@@ -240,11 +240,11 @@ function render(now) {
       const { k3, tL, tR } = item;
       ctx.strokeStyle = "#181b22";
       ctx.lineCap = "round";
-      ctx.lineWidth = Math.max(2, 0.024 * k3.scale);
+      ctx.lineWidth = Math.max(2, 0.030 * k3.scale);
       ctx.beginPath(); ctx.moveTo(k3.sx, k3.sy); ctx.lineTo(tL.sx, tL.sy); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(k3.sx, k3.sy); ctx.lineTo(tR.sx, tR.sy); ctx.stroke();
       ctx.fillStyle = "#111318";
-      ctx.beginPath(); ctx.arc(k3.sx, k3.sy, Math.max(2.5, 0.022 * k3.scale), 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(k3.sx, k3.sy, Math.max(2.5, 0.028 * k3.scale), 0, Math.PI*2); ctx.fill();
       return;
     }
     drawCapsule(item.p1, item.p2, item.r1, item.r2, item.rgb);
